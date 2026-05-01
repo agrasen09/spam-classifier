@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SpamShield — World-class AI-powered email spam classifier. Detect spam, phishing & scams instantly with Naive Bayes ML. 100% private, works offline. Available in 10 languages.">
+    <meta name="keywords" content="spam classifier, email security, phishing detection, AI spam filter, naive bayes, email scanner, cybersecurity">
+    <meta name="author" content="SpamShield">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SpamShield">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SpamShield — AI Email Spam Classifier">
+    <meta property="og:description" content="Detect spam, phishing & scams instantly with AI. 100% client-side, no data leaves your device.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="icon-512.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SpamShield — AI Email Spam Classifier">
+    <meta name="twitter:description" content="Detect spam, phishing & scams instantly with AI. Free, private, works offline.">
+
+    <title>SpamShield — AI Email Spam Classifier</title>
+    <link rel="icon" href="icon-512.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SpamShield",
+        "description": "AI-powered email spam classifier using Naive Bayes ML and heuristic analysis",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "browserRequirements": "Requires JavaScript"
+    }
+    </script>
+</head>
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#classifier" class="skip-link" id="skipLink" data-i18n="skip_to_content">Skip to content</a>
+
+    <!-- Screen Reader Announcements -->
+    <div class="sr-only" aria-live="polite" aria-atomic="true" id="srAnnounce"></div>
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Animated background -->
+    <div class="bg-mesh" id="bgMesh">
+        <div class="mesh-gradient mesh-1"></div>
+        <div class="mesh-gradient mesh-2"></div>
+        <div class="mesh-gradient mesh-3"></div>
+    </div>
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="SpamShield Home">
+                <div class="logo-icon-wrapper">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span>Spam<strong>Shield</strong></span>
+                <span class="version-badge">v3.0</span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="#classifier" class="nav-link" data-i18n="nav_classify">Classify</a>
+                <a href="#history" class="nav-link" data-i18n="nav_history">History</a>
+                <a href="#analytics" class="nav-link" data-i18n="nav_analytics">Analytics</a>
+                <a href="#how-it-works" class="nav-link" data-i18n="nav_how">How It Works</a>
+                <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <!-- Language Selector -->
+                <div class="lang-selector" id="langSelector">
+                    <button class="lang-btn" id="langBtn" aria-label="Select language" aria-haspopup="listbox">
+                        <i class="fas fa-globe"></i>
+                        <span id="langCurrent">EN</span>
+                        <i class="fas fa-chevron-down lang-chevron"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Language selection">
+                        <button class="lang-option active" data-lang="en" role="option" aria-selected="true"><span class="lang-flag">🇬🇧</span> English</button>
+                        <button class="lang-option" data-lang="es" role="option"><span class="lang-flag">🇪🇸</span> Español</button>
+                        <button class="lang-option" data-lang="fr" role="option"><span class="lang-flag">🇫🇷</span> Français</button>
+                        <button class="lang-option" data-lang="de" role="option"><span class="lang-flag">🇩🇪</span> Deutsch</button>
+                        <button class="lang-option" data-lang="pt" role="option"><span class="lang-flag">🇧🇷</span> Português</button>
+                        <button class="lang-option" data-lang="hi" role="option"><span class="lang-flag">🇮🇳</span> हिन्दी</button>
+                        <button class="lang-option" data-lang="ar" role="option"><span class="lang-flag">🇸🇦</span> العربية</button>
+                        <button class="lang-option" data-lang="zh" role="option"><span class="lang-flag">🇨🇳</span> 中文</button>
+                        <button class="lang-option" data-lang="ja" role="option"><span class="lang-flag">🇯🇵</span> 日本語</button>
+                        <button class="lang-option" data-lang="ru" role="option"><span class="lang-flag">🇷🇺</span> Русский</button>
+                    </div>
+                </div>
+                <button class="shortcut-hint" id="shortcutHintBtn" aria-label="Keyboard shortcuts" title="Press ? for shortcuts">
+                    <i class="fas fa-keyboard"></i>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- Mobile Nav Overlay -->
+            <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+            <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+                <div class="mobile-nav-header">
+                    <span class="mobile-nav-title">SpamShield</span>
+                    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
+                </div>
+                <a href="#classifier" class="mobile-nav-link"><i class="fas fa-magnifying-glass-chart"></i> <span data-i18n="nav_classify">Classify</span></a>
+                <a href="#history" class="mobile-nav-link"><i class="fas fa-clock-rotate-left"></i> <span data-i18n="nav_history">History</span></a>
+                <a href="#analytics" class="mobile-nav-link"><i class="fas fa-chart-line"></i> <span data-i18n="nav_analytics">Analytics</span></a>
+                <a href="#safety-tips" class="mobile-nav-link"><i class="fas fa-user-shield"></i> <span data-i18n="nav_safety">Safety Tips</span></a>
+                <a href="#how-it-works" class="mobile-nav-link"><i class="fas fa-gears"></i> <span data-i18n="nav_how">How It Works</span></a>
+                <a href="#faq" class="mobile-nav-link"><i class="fas fa-circle-question"></i> <span data-i18n="nav_faq">FAQ</span></a>
+                <div class="mobile-nav-footer">
+                    <div class="model-info-mini">
+                        <i class="fas fa-database"></i> Trained on <strong>78,402</strong> emails
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Keyboard Shortcuts Tooltip -->
+    <div class="shortcuts-tooltip" id="shortcutsTooltip" role="dialog" aria-label="Keyboard shortcuts">
+        <div class="shortcuts-title"><i class="fas fa-keyboard"></i> <span data-i18n="shortcuts_title">Keyboard Shortcuts</span></div>
+        <div class="shortcut-row"><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span data-i18n="shortcut_analyze">Analyze Email</span></div>
+        <div class="shortcut-row"><kbd>Ctrl</kbd>+<kbd>L</kbd><span data-i18n="shortcut_clear">Clear Input</span></div>
+        <div class="shortcut-row"><kbd>Ctrl</kbd>+<kbd>E</kbd><span data-i18n="shortcut_export">Export Report</span></div>
+        <div class="shortcut-row"><kbd>?</kbd><span data-i18n="shortcut_toggle">Toggle This Panel</span></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <!-- Animated Radar -->
+            <div class="hero-radar" aria-hidden="true">
+                <div class="radar-ring radar-ring-1"></div>
+                <div class="radar-ring radar-ring-2"></div>
+                <div class="radar-ring radar-ring-3"></div>
+                <div class="radar-center">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+            </div>
+
+            <div class="hero-badge animate-on-scroll">
+                <span class="hero-badge-pulse"></span>
+                <i class="fas fa-sparkles"></i>
+                <span data-i18n="hero_badge">AI-Powered Protection</span>
+            </div>
+            <h1 class="hero-title animate-on-scroll">
+                <span data-i18n="hero_title_1">Detect Email Spam</span><br>
+                <span class="gradient-text" data-i18n="hero_title_2">Instantly with AI</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll" data-i18n="hero_subtitle">
+                Trained on 78,000+ real emails via Naive Bayes ML + Heuristic Analysis. Detect spam, phishing, and scam emails with threat-level scoring. 100% private — your data never leaves your browser.
+            </p>
+            <div class="hero-cta-group animate-on-scroll">
+                <a href="#classifier" class="hero-cta">
+                    <i class="fas fa-bolt"></i>
+                    <span data-i18n="hero_cta">Try It Now — Free</span>
+                </a>
+                <button class="hero-cta-secondary" id="installBtn" style="display:none;">
+                    <i class="fas fa-download"></i>
+                    <span data-i18n="hero_install">Install App</span>
+                </button>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroTotalCount">0</span>
+                    <span class="hero-stat-label" data-i18n="hero_analyzed">Emails Analyzed</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroSpamCaught">0</span>
+                    <span class="hero-stat-label" data-i18n="hero_caught">Spam Caught</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroAccuracy">98%</span>
+                    <span class="hero-stat-label" data-i18n="hero_accuracy">Accuracy</span>
+                </div>
+            </div>
+            <div class="hero-features animate-on-scroll">
+                <div class="hero-feature"><i class="fas fa-brain"></i><span data-i18n="feat_ml">Naive Bayes ML</span></div>
+                <div class="hero-feature"><i class="fas fa-microscope"></i><span data-i18n="feat_heuristic">Heuristic Analysis</span></div>
+                <div class="hero-feature"><i class="fas fa-shield-virus"></i><span data-i18n="feat_threat">Threat Scoring</span></div>
+                <div class="hero-feature"><i class="fas fa-wifi-slash"></i><span data-i18n="feat_offline">Works Offline</span></div>
+                <div class="hero-feature"><i class="fas fa-globe"></i><span data-i18n="feat_languages">10 Languages</span></div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges animate-on-scroll">
+                <div class="trust-badge">
+                    <i class="fas fa-lock"></i>
+                    <span data-i18n="trust_private">100% Private</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-heart"></i>
+                    <span data-i18n="trust_free">Free Forever</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-server"></i>
+                    <span data-i18n="trust_noserver">No Server Required</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-universal-access"></i>
+                    <span data-i18n="trust_accessible">Accessible</span>
+                </div>
+            </div>
+
+            <!-- Model Stats Badge -->
+            <div class="model-stats-badge animate-on-scroll" id="modelStatsBadge">
+                <div class="msb-item"><i class="fas fa-database"></i><span><strong id="msbDocs">78,402</strong> <span data-i18n="msb_docs">Training Docs</span></span></div>
+                <div class="msb-divider"></div>
+                <div class="msb-item"><i class="fas fa-tags"></i><span><strong id="msbFeatures">1,600</strong> <span data-i18n="msb_features">Word Features</span></span></div>
+                <div class="msb-divider"></div>
+                <div class="msb-item"><i class="fas fa-link"></i><span><strong id="msbBigrams">400</strong> <span data-i18n="msb_bigrams">Bigrams</span></span></div>
+                <div class="msb-divider"></div>
+                <div class="msb-item"><i class="fas fa-microchip"></i><span data-i18n="msb_client">100% Client-Side</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classifier Section -->
+    <section class="section" id="classifier">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="cls_title_1">Email</span> <span class="gradient-text" data-i18n="cls_title_2">Classifier</span></h2>
+                <p class="section-subtitle" data-i18n="cls_subtitle">Paste your email content below and let our AI analyze it</p>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle-wrapper">
+                <span class="mode-label" data-i18n="mode_single">Single</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="bulkToggle" aria-label="Toggle bulk mode">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="mode-label" data-i18n="mode_bulk">Bulk Mode</span>
+            </div>
+
+            <div class="classifier-grid">
+                <!-- Input Card -->
+                <div class="glass-card classifier-input-card glow-border">
+                    <div class="card-header">
+                        <i class="fas fa-envelope"></i>
+                        <span data-i18n="input_title">Email Content</span>
+                        <!-- Live typing indicator -->
+                        <div class="live-indicator" id="liveIndicator" style="display:none;" aria-live="polite">
+                            <i id="liveIndicatorIcon" class="fas fa-shield-halved"></i>
+                            <span id="liveIndicatorText">Analyzing...</span>
+                        </div>
+                    </div>
+
+                    <!-- Single Mode -->
+                    <div id="singleMode">
+                        <!-- Drag & Drop Zone -->
+                        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Click or drag and drop email file to upload">
+                            <div class="drop-zone-content" id="dropZoneContent">
+                                <i class="fas fa-cloud-arrow-up"></i>
+                                <p data-i18n="drop_title">Drag & drop an email file here</p>
+                                <span data-i18n="drop_subtitle">.eml, .txt, or .msg files</span>
+                            </div>
+                            <div class="drop-zone-active" id="dropZoneActive">
+                                <i class="fas fa-bullseye"></i>
+                                <p data-i18n="drop_active">Drop it to analyze!</p>
+                            </div>
+                        </div>
+                        <textarea id="emailInput" class="email-textarea" data-i18n-placeholder="input_placeholder" placeholder="Paste your email content here or drag & drop a file above...&#10;&#10;Example: Congratulations! You've won a $1000 gift card. Click the link below to claim your prize now!" rows="10" aria-label="Email content to analyze"></textarea>
+                        <div class="classifier-actions">
+                            <button id="classifyBtn" class="btn btn-primary btn-glow" aria-label="Analyze email">
+                                <i class="fas fa-magnifying-glass-chart"></i>
+                                <span data-i18n="btn_analyze">Analyze Email</span>
+                            </button>
+                            <button id="clearBtn" class="btn btn-ghost" aria-label="Clear input">
+                                <i class="fas fa-eraser"></i>
+                                <span data-i18n="btn_clear">Clear</span>
+                            </button>
+                            <button id="exportBtn" class="btn btn-ghost" style="display:none;" aria-label="Export report">
+                                <i class="fas fa-download"></i>
+                                <span data-i18n="btn_export">Export</span>
+                            </button>
+                            <button id="copyResultBtn" class="btn btn-ghost" style="display:none;" aria-label="Copy result to clipboard">
+                                <i class="fas fa-copy"></i>
+                                <span data-i18n="btn_copy">Copy</span>
+                            </button>
+                            <button id="shareBtn" class="btn btn-ghost" style="display:none;" aria-label="Share result">
+                                <i class="fas fa-share-nodes"></i>
+                                <span data-i18n="btn_share">Share</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Mode -->
+                    <div id="bulkMode" style="display:none;">
+                        <textarea id="bulkInput" class="email-textarea" data-i18n-placeholder="bulk_placeholder" placeholder="Paste multiple emails separated by --- (three dashes on their own line)&#10;&#10;Email 1 content here...&#10;---&#10;Email 2 content here..." rows="12" aria-label="Bulk email content"></textarea>
+                        <div class="classifier-actions">
+                            <button id="bulkAnalyzeBtn" class="btn btn-primary btn-glow">
+                                <i class="fas fa-layer-group"></i>
+                                <span data-i18n="btn_bulk">Analyze All</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sample Emails -->
+                    <div class="sample-emails">
+                        <span class="sample-label" data-i18n="sample_label">Try a sample:</span>
+                        <div class="sample-scroll" role="group" aria-label="Sample emails">
+                            <button class="sample-btn sample-spam" data-sample="lottery"><i class="fas fa-ticket"></i> Lottery</button>
+                            <button class="sample-btn sample-spam" data-sample="phishing"><i class="fas fa-lock-open"></i> Phishing</button>
+                            <button class="sample-btn sample-spam" data-sample="nigerian"><i class="fas fa-globe-africa"></i> Advance Fee</button>
+                            <button class="sample-btn sample-spam" data-sample="pharma"><i class="fas fa-pills"></i> Pharma</button>
+                            <button class="sample-btn sample-ham" data-sample="business"><i class="fas fa-briefcase"></i> Business</button>
+                            <button class="sample-btn sample-ham" data-sample="personal"><i class="fas fa-user"></i> Personal</button>
+                            <button class="sample-btn sample-ham" data-sample="technical"><i class="fas fa-code"></i> Technical</button>
+                            <button class="sample-btn sample-ham" data-sample="ecommerce"><i class="fas fa-box"></i> Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="glass-card classifier-result-card glow-border" id="resultCard">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <span data-i18n="result_title">Analysis Result</span>
+                    </div>
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <div class="placeholder-anim">
+                            <i class="fas fa-shield-halved"></i>
+                            <div class="placeholder-rings">
+                                <div class="placeholder-ring"></div>
+                                <div class="placeholder-ring"></div>
+                            </div>
+                        </div>
+                        <p data-i18n="result_placeholder">Enter an email and click <strong>Analyze</strong> to see results</p>
+                    </div>
+                    <div class="result-content" id="resultContent" style="display:none;">
+                        <div class="result-badge" id="resultBadge">
+                            <i class="result-icon" id="resultIcon"></i>
+                            <span id="resultLabel">SPAM</span>
+                        </div>
+
+                        <!-- Threat Level Meter -->
+                        <div class="threat-meter" id="threatMeter" style="display:none;">
+                            <div class="threat-meter-header">
+                                <span class="threat-meter-title" data-i18n="threat_title">Threat Level</span>
+                                <span class="threat-meter-label" id="threatLabel">LOW</span>
+                            </div>
+                            <div class="threat-meter-track">
+                                <div class="threat-meter-fill" id="threatFill"></div>
+                            </div>
+                            <span class="threat-meter-desc" id="threatDescription" data-i18n="threat_safe">This email appears safe</span>
+                        </div>
+
+                        <!-- Confidence Ring -->
+                        <div class="confidence-ring-container">
+                            <div class="confidence-ring" id="confidenceRing">
+                                <svg viewBox="0 0 120 120">
+                                    <defs>
+                                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="hsl(260, 100%, 65%)"/>
+                                            <stop offset="100%" stop-color="hsl(330, 100%, 60%)"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                                    <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+                                </svg>
+                                <div class="ring-text">
+                                    <span class="ring-value" id="confidenceValue">0</span>
+                                    <span class="ring-label" data-i18n="confidence_label">confidence</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Result Details -->
+                        <div class="result-details">
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fas fa-percentage"></i> <span data-i18n="spam_prob">Spam Probability</span></span>
+                                <span class="detail-value" id="spamProb">0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fas fa-percentage"></i> <span data-i18n="ham_prob">Ham Probability</span></span>
+                                <span class="detail-value" id="hamProb">0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fas fa-key"></i> <span data-i18n="top_keywords">Top Keywords</span></span>
+                                <span class="detail-value keyword-value" id="topKeywords">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Detected URLs -->
+                        <div class="url-safety" id="urlSafety" style="display:none;">
+                            <div class="url-safety-title"><i class="fas fa-link"></i> <span data-i18n="url_title">Detected URLs</span></div>
+                            <div class="url-list" id="urlList"></div>
+                        </div>
+
+                        <!-- AI Verdict Explanation -->
+                        <div class="verdict-explanation" id="verdictExplanation" style="display:none;">
+                            <div class="verdict-title"><i class="fas fa-robot"></i> <span data-i18n="verdict_title">Why this result?</span></div>
+                            <p id="verdictText"></p>
+                        </div>
+
+                        <!-- Breakdown Toggle -->
+                        <button class="breakdown-toggle-btn" id="breakdownToggle" aria-expanded="false" aria-controls="breakdownPanel">
+                            <i class="fas fa-chevron-down"></i> <span data-i18n="btn_details">Show Details</span>
+                        </button>
+
+                        <!-- Detailed Breakdown Panel -->
+                        <div class="breakdown-panel" id="breakdownPanel" role="region" aria-label="Detailed breakdown">
+                            <div class="breakdown-body" id="breakdownBody"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bulk Results -->
+            <div class="glass-card bulk-results-card" id="bulkResults" style="display:none;">
+                <div class="card-header">
+                    <i class="fas fa-layer-group"></i>
+                    <span data-i18n="bulk_title">Bulk Analysis Results</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="history-table" id="bulkTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th data-i18n="th_snippet">Email Snippet</th>
+                                <th data-i18n="th_result">Result</th>
+                                <th data-i18n="th_confidence">Confidence</th>
+                                <th data-i18n="th_threat">Threat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkResultsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- History Section -->
+    <section class="section section-alt" id="history">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="hist_title_1">Classification</span> <span class="gradient-text" data-i18n="hist_title_2">History</span></h2>
+                <p class="section-subtitle" data-i18n="hist_subtitle">Review your previously analyzed emails</p>
+            </div>
+            <div class="glass-card history-card">
+                <div class="history-toolbar">
+                    <div class="history-filter-group" role="group" aria-label="Filter history">
+                        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+                        <button class="filter-btn" data-filter="spam" data-i18n="filter_spam">Spam</button>
+                        <button class="filter-btn" data-filter="ham" data-i18n="filter_ham">Ham</button>
+                    </div>
+                    <button id="clearHistoryBtn" class="btn btn-ghost btn-sm">
+                        <i class="fas fa-trash-can"></i> <span data-i18n="btn_clear_all">Clear All</span>
+                    </button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th data-i18n="th_snippet">Email Snippet</th>
+                                <th data-i18n="th_result">Result</th>
+                                <th data-i18n="th_confidence">Confidence</th>
+                                <th data-i18n="th_threat">Threat</th>
+                                <th data-i18n="th_date">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+                <div class="history-empty" id="historyEmpty">
+                    <i class="fas fa-inbox"></i>
+                    <p data-i18n="hist_empty">No emails classified yet. Start analyzing!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="section" id="analytics">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="analytics_title_1">Live</span> <span class="gradient-text" data-i18n="analytics_title_2">Analytics</span></h2>
+                <p class="section-subtitle" data-i18n="analytics_subtitle">Real-time statistics from your classifications</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon stat-icon-total"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="statTotal">0</span>
+                        <span class="stat-label" data-i18n="stat_total">Total Classified</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon stat-icon-spam"><i class="fas fa-skull-crossbones"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="statSpam">0</span>
+                        <span class="stat-label" data-i18n="stat_spam">Spam Detected</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon stat-icon-ham"><i class="fas fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="statHam">0</span>
+                        <span class="stat-label" data-i18n="stat_ham">Legitimate Emails</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon stat-icon-rate"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="statRate">0%</span>
+                        <span class="stat-label" data-i18n="stat_rate">Spam Rate</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="glass-card chart-card">
+                    <div class="card-header"><i class="fas fa-chart-pie"></i><span data-i18n="chart_dist">Distribution</span></div>
+                    <div class="chart-container"><canvas id="distributionChart"></canvas></div>
+                    <div class="chart-empty" id="chartEmpty"><p data-i18n="chart_empty">Classify some emails to see the chart</p></div>
+                </div>
+                <div class="glass-card chart-card">
+                    <div class="card-header"><i class="fas fa-chart-bar"></i><span data-i18n="chart_conf">Confidence Breakdown</span></div>
+                    <div class="chart-container"><canvas id="confidenceChart"></canvas></div>
+                    <div class="chart-empty" id="chartEmpty2"><p data-i18n="chart_empty">Classify some emails to see the chart</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section class="section section-alt" id="safety-tips">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="tips_title_1">Email</span> <span class="gradient-text" data-i18n="tips_title_2">Safety Tips</span></h2>
+                <p class="section-subtitle" data-i18n="tips_subtitle">Protect yourself from phishing, scams, and malicious emails</p>
+            </div>
+            <div class="tips-grid">
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-1"><i class="fas fa-link"></i></div>
+                    <h3 data-i18n="tip1_title">Check URLs Before Clicking</h3>
+                    <p data-i18n="tip1_desc">Hover over links to see the actual URL. Legitimate companies use their own domain, not shortened or suspicious links.</p>
+                </div>
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-2"><i class="fas fa-user-secret"></i></div>
+                    <h3 data-i18n="tip2_title">Watch for Generic Greetings</h3>
+                    <p data-i18n="tip2_desc">"Dear Customer" or "Dear User" instead of your name? Real companies usually know who you are and personalize their emails.</p>
+                </div>
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-3"><i class="fas fa-clock"></i></div>
+                    <h3 data-i18n="tip3_title">Beware of Urgency Tactics</h3>
+                    <p data-i18n="tip3_desc">"Act NOW!" "Your account will be closed!" — Scammers create panic to stop you from thinking clearly. Take a breath.</p>
+                </div>
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-4"><i class="fas fa-paperclip"></i></div>
+                    <h3 data-i18n="tip4_title">Never Open Suspicious Attachments</h3>
+                    <p data-i18n="tip4_desc">Unexpected attachments, especially .exe, .zip, or .js files, could contain malware. Verify with the sender first.</p>
+                </div>
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-5"><i class="fas fa-at"></i></div>
+                    <h3 data-i18n="tip5_title">Verify the Sender's Email</h3>
+                    <p data-i18n="tip5_desc">Check the actual email address, not just the display name. Spoofers use names like "PayPal" with random email domains.</p>
+                </div>
+                <div class="glass-card tip-card animate-on-scroll">
+                    <div class="tip-icon tip-icon-6"><i class="fas fa-key"></i></div>
+                    <h3 data-i18n="tip6_title">Never Share Passwords via Email</h3>
+                    <p data-i18n="tip6_desc">No legitimate company will ever ask for your password, SSN, or credit card number through email. Ever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="how_title_1">How It</span> <span class="gradient-text" data-i18n="how_title_2">Works</span></h2>
+                <p class="section-subtitle" data-i18n="how_subtitle">The multi-layered science behind our spam detection</p>
+            </div>
+            <div class="steps-grid">
+                <div class="glass-card step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-scissors"></i></div>
+                    <h3 data-i18n="step1_title">Tokenization</h3>
+                    <p data-i18n="step1_desc">Your email is broken into individual words and bigrams. Stop words, punctuation, and noise are removed for clean analysis.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="glass-card step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-calculator"></i></div>
+                    <h3 data-i18n="step2_title">Probability Scoring</h3>
+                    <p data-i18n="step2_desc">Trained on 78,000+ real emails — 600+ spam and 600+ ham word features plus 400+ bigram features are scored with Laplace smoothing.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="glass-card step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-microscope"></i></div>
+                    <h3 data-i18n="step3_title">Heuristic Analysis</h3>
+                    <p data-i18n="step3_desc">Rule-based scoring detects ALL CAPS, excessive punctuation, URLs, money patterns, generic greetings, and suspicious formatting.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="glass-card step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-gavel"></i></div>
+                    <h3 data-i18n="step4_title">Ensemble Verdict</h3>
+                    <p data-i18n="step4_desc">Naive Bayes and heuristic scores combine (70/30 weighted ensemble) to produce the final classification with threat-level scoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-i18n="faq_title_1">Frequently Asked</span> <span class="gradient-text" data-i18n="faq_title_2">Questions</span></h2>
+                <p class="section-subtitle" data-i18n="faq_subtitle">Everything you need to know about SpamShield</p>
+            </div>
+            <div class="faq-list" role="list">
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq1_q">Is my email data sent to any server?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq1_a">Absolutely not. SpamShield runs 100% in your browser. Your email content never leaves your device — not even a single character. The entire ML model is loaded client-side.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq2_q">How accurate is the spam detection?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq2_a">Our model was trained on 78,402 real-world emails and achieves ~98% accuracy. It uses a combination of Naive Bayes probabilistic classification and 10+ heuristic rules for maximum detection coverage.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq3_q">Does it work offline?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq3_a">Yes! SpamShield is a Progressive Web App (PWA). Once loaded, it works fully offline. You can install it on your phone or desktop just like a native app.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq4_q">What languages are supported?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq4_a">The interface supports 10 languages: English, Spanish, French, German, Portuguese, Hindi, Arabic, Chinese, Japanese, and Russian. The spam detection model works best with English emails but can detect common spam patterns in any language.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq5_q">Can I install SpamShield on my phone?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq5_a">Yes! On Android, tap the "Install App" button or use your browser's "Add to Home Screen" option. On iOS Safari, tap the Share button and select "Add to Home Screen". It will work like a native app.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" role="listitem">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq6_q">Is SpamShield free to use?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq6_a">Yes, SpamShield is completely free and always will be. There are no ads, no premium tiers, no hidden costs. It's an open tool for everyone's email safety.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <div class="footer-brand">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>SpamShield</span>
+                    </div>
+                    <p class="footer-text" data-i18n="footer_desc">CSV-Trained Naive Bayes + Heuristic Ensemble Classifier. Client-side only — your emails never leave your browser.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4 data-i18n="footer_product">Product</h4>
+                    <a href="#classifier" data-i18n="nav_classify">Classify</a>
+                    <a href="#analytics" data-i18n="nav_analytics">Analytics</a>
+                    <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+                </div>
+                <div class="footer-links-col">
+                    <h4 data-i18n="footer_resources">Resources</h4>
+                    <a href="#safety-tips" data-i18n="nav_safety">Safety Tips</a>
+                    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                </div>
+                <div class="footer-links-col">
+                    <h4 data-i18n="footer_legal">Legal</h4>
+                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer_terms">Terms of Use</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 SpamShield. <span data-i18n="footer_rights">All rights reserved.</span></p>
+                <div class="footer-badges">
+                    <span class="footer-badge"><i class="fas fa-lock"></i> <span data-i18n="trust_private">100% Private</span></span>
+                    <span class="footer-badge"><i class="fas fa-wifi-slash"></i> <span data-i18n="feat_offline">Works Offline</span></span>
+                    <span class="footer-badge"><i class="fas fa-universal-access"></i> WCAG 2.1</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Scanning Overlay -->
+    <div class="scan-overlay" id="scanOverlay" role="alert" aria-live="assertive">
+        <div class="scan-content">
+            <div class="scan-spinner"></div>
+            <div class="scan-text" data-i18n="scan_text">Analyzing email content...</div>
+            <div class="scan-subtext" data-i18n="scan_subtext">Running Naive Bayes + Heuristic Analysis</div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Mobile FAB -->
+    <button class="mobile-fab" id="mobileFab" aria-label="Quick analyze">
+        <i class="fas fa-magnifying-glass-chart"></i>
+    </button>
+
+    <script src="model_data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
